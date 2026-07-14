@@ -1,0 +1,84 @@
+/** Shared enum values used across models, validators and services. */
+
+const ASSET_STATUS = Object.freeze({
+  AVAILABLE: 'AVAILABLE',
+  ASSIGNED: 'ASSIGNED',
+  UNDER_MAINTENANCE: 'UNDER_MAINTENANCE',
+  RETIRED: 'RETIRED',
+  LOST: 'LOST',
+});
+
+const ASSET_CONDITION = Object.freeze({
+  NEW: 'NEW',
+  GOOD: 'GOOD',
+  FAIR: 'FAIR',
+  POOR: 'POOR',
+  DAMAGED: 'DAMAGED',
+});
+
+const ASSIGNMENT_STATUS = Object.freeze({
+  ACTIVE: 'ACTIVE',
+  RETURNED: 'RETURNED',
+});
+
+const EMPLOYMENT_TYPE = Object.freeze({
+  FULL_TIME: 'FULL_TIME',
+  PART_TIME: 'PART_TIME',
+  CONTRACT: 'CONTRACT',
+  INTERN: 'INTERN',
+});
+
+const EMPLOYEE_STATUS = Object.freeze({
+  ACTIVE: 'ACTIVE',
+  ON_LEAVE: 'ON_LEAVE',
+  TERMINATED: 'TERMINATED',
+  RESIGNED: 'RESIGNED',
+});
+
+const PAYROLL_RUN_STATUS = Object.freeze({
+  DRAFT: 'DRAFT',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  APPROVED: 'APPROVED',
+  CANCELLED: 'CANCELLED',
+});
+
+const PAYSLIP_STATUS = Object.freeze({
+  GENERATED: 'GENERATED',
+  APPROVED: 'APPROVED',
+  PAID: 'PAID',
+});
+
+const LEAVE_TYPE = Object.freeze({
+  CASUAL: 'CASUAL',
+  SICK: 'SICK',
+  EARNED: 'EARNED',
+  UNPAID: 'UNPAID',
+});
+
+const LEAVE_STATUS = Object.freeze({
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED',
+});
+
+const MAINTENANCE_TYPE = Object.freeze({
+  REPAIR: 'REPAIR',
+  SERVICE: 'SERVICE',
+  INSPECTION: 'INSPECTION',
+  UPGRADE: 'UPGRADE',
+});
+
+module.exports = {
+  ASSET_STATUS,
+  ASSET_CONDITION,
+  ASSIGNMENT_STATUS,
+  EMPLOYMENT_TYPE,
+  EMPLOYEE_STATUS,
+  PAYROLL_RUN_STATUS,
+  PAYSLIP_STATUS,
+  LEAVE_TYPE,
+  LEAVE_STATUS,
+  MAINTENANCE_TYPE,
+};

@@ -1,0 +1,54 @@
+### Asset Management & Payroll API — sample requests
+### Use with the VS Code "REST Client" extension. Run "Login" first,
+### then the @token variable is reused by the protected requests.
+
+@baseUrl = http://localhost:5000/api/v1
+
+### Health
+GET {{baseUrl}}/health
+
+### Login (admin) — copy accessToken from the response into @token below
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@company.com",
+  "password": "Admin@12345"
+}
+
+### Set the token from the login response
+@token = {{login.response.body.data.accessToken}}
+
+### Current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### Dashboard report
+GET {{baseUrl}}/reports/dashboard
+Authorization: Bearer {{token}}
+
+### List assets
+GET {{baseUrl}}/assets?limit=10
+Authorization: Bearer {{token}}
+
+### Create an asset category
+POST {{baseUrl}}/assets/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Phones",
+  "defaultUsefulLifeYears": 3
+}
+
+### Generate a payroll run for June 2025
+POST {{baseUrl}}/payroll/runs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "month": 6,
+  "year": 2025,
+  "workingDays": 30
+}
